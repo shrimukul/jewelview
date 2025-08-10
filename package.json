@@ -1,0 +1,27 @@
+{
+  "name": "jewelview-desktop",
+  "productName": "Jewelview",
+  "version": "0.1.0",
+  "description": "JewelView - Ready to build Electron app (Windows)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.jewelview.app",
+    "productName": "Jewelview",
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.6.0"
+  }
+}

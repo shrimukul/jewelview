@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Jewelview - Desktop Demo</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data:;">
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; background:#f3f4f6; margin:0; padding:20px;}
+    header{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+    .models{display:flex; gap:12px;}
+    .model-card{background:#fff; padding:10px; border-radius:8px; width:150px; box-shadow:0 4px 8px rgba(0,0,0,0.06); cursor:pointer;}
+    .controls{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;}
+    .btn{padding:8px 12px; border-radius:6px; border:none; cursor:pointer;}
+    .btn-primary{background:#0ea5a4;color:white;}
+    .btn-ghost{background:#e5e7eb;}
+    .viewer{display:flex; gap:16px; margin-top:18px;}
+    .viewer .stage{background:#fff;padding:12px;border-radius:8px; width:700px; height:560px; display:flex; align-items:center; justify-content:center; flex-direction:column;}
+    .sidebar{width:320px;}
+    .product{display:flex; gap:8px; align-items:center; margin-bottom:8px; cursor:pointer; background:#fff; padding:8px; border-radius:8px;}
+    img.product-thumb{width:64px; height:64px; border-radius:6px; object-fit:cover;}
+    .overlay{position:relative;}
+    .earring-overlay{position:absolute; pointer-events:none; transition: transform 0.18s ease;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jewelview — Desktop Demo</h1>
+    <div>
+      <button class="btn btn-ghost" onclick="openAbout()">About</button>
+      <button class="btn btn-primary" onclick="simulateScan()">Simulate Face Scan</button>
+    </div>
+  </header>
+
+  <div class="viewer">
+    <div class="stage" id="stage">
+      <div id="modelWrap" style="position:relative; width:360px; height:480px;">
+        <img id="modelImage" src="assets/models/model1.svg" style="width:100%; height:100%; object-fit:cover; border-radius:8px;"/>
+        <img id="earringOverlay" class="earring-overlay" src="assets/earrings/earring1.svg" style="display:none; width:120px; left:220px; top:120px; position:absolute;"/>
+      </div>
+      <div style="margin-top:12px; color:#374151;">Click a product on the right to try it on the model.</div>
+    </div>
+
+    <aside class="sidebar">
+      <div style="background:#fff;padding:12px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04)">
+        <h3>Models</h3>
+        <div class="models" id="modelsList">
+          <div class="model-card" onclick="selectModel('model1.svg')">
+            <img src="assets/models/model1_thumb.svg" style="width:100%; border-radius:6px;" />
+            <div style="margin-top:8px; font-weight:600; text-align:center;">Model 1</div>
+          </div>
+          <div class="model-card" onclick="selectModel('model2.svg')">
+            <img src="assets/models/model2_thumb.svg" style="width:100%; border-radius:6px;" />
+            <div style="margin-top:8px; font-weight:600; text-align:center;">Model 2</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:12px;">Earrings</h3>
+        <div id="products">
+          <div class="product" onclick="selectEarring('earring1.svg')">
+            <img class="product-thumb" src="assets/earrings/earring1_thumb.svg"/>
+            <div><strong>Gold Hoop</strong><div style="font-size:12px;color:#6b7280">₹4,500</div></div>
+          </div>
+          <div class="product" onclick="selectEarring('earring2.svg')">
+            <img class="product-thumb" src="assets/earrings/earring2_thumb.svg"/>
+            <div><strong>Pearl Drops</strong><div style="font-size:12px;color:#6b7280">₹6,200</div></div>
+          </div>
+          <div class="product" onclick="selectEarring('earring3.svg')">
+            <img class="product-thumb" src="assets/earrings/earring3_thumb.svg"/>
+            <div><strong>Diamond Stud</strong><div style="font-size:12px;color:#6b7280">₹12,000</div></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function openAbout(){ alert('Jewelview Demo - Offline desktop app.'); }
+    function selectModel(name){ document.getElementById('modelImage').src = 'assets/models/' + name; hideOverlay(); }
+    function selectEarring(name){ window.selectedEarring = name; document.getElementById('earringOverlay').src = 'assets/earrings/' + name; document.getElementById('earringOverlay').style.display = 'none'; }
+    function hideOverlay(){ document.getElementById('earringOverlay').style.display='none'; }
+    function simulateScan(){
+      const overlay = document.getElementById('earringOverlay');
+      // simple animation to mimic placement
+      overlay.style.display = 'block';
+      overlay.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+      overlay.style.transform = 'translate(0px, 0px) scale(1)';
+      overlay.style.opacity = '1';
+    }
+    // init default
+    selectEarring('earring1.svg');
+  </script>
+</body>
+</html>
